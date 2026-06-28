@@ -1,3 +1,6 @@
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
 * {
     margin: 0;
     padding: 0;
@@ -8,7 +11,7 @@ body {
     font-family: 'Roboto', sans-serif;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
-    padding: 20px;
+    padding: 10px;
 }
 
 .container {
@@ -16,45 +19,54 @@ body {
     margin: 0 auto;
     background: rgba(255, 255, 255, 0.95);
     border-radius: 20px;
-    padding: 30px;
+    padding: 20px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
-/* Header Styles */
+/* ============================================
+   HEADER STYLES
+   ============================================ */
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
-    padding-bottom: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
     border-bottom: 3px solid #3498DB;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .main-title {
-    font-size: 3rem;
+    font-size: clamp(1.2rem, 4vw, 3rem);
     font-weight: 900;
     background: linear-gradient(45deg, #2C3E50, #3498DB, #2ECC71, #E74C3C);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     text-transform: uppercase;
+    word-break: break-word;
+    white-space: nowrap;
 }
 
-/* Save Indicator */
+/* ============================================
+   SAVE INDICATOR
+   ============================================ */
 .save-indicator {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     background: #f8f9fa;
-    padding: 8px 15px;
+    padding: 5px 12px;
     border-radius: 25px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
 }
 
 .save-dot {
-    width: 12px;
-    height: 12px;
+    width: clamp(8px, 1.5vw, 12px);
+    height: clamp(8px, 1.5vw, 12px);
     border-radius: 50%;
     background: #2ECC71;
     animation: pulse 1.5s infinite;
@@ -75,56 +87,50 @@ header {
 }
 
 #saveStatus {
-    font-size: 0.9rem;
+    font-size: clamp(0.6rem, 1.2vw, 0.9rem);
     color: #2C3E50;
     font-weight: 500;
 }
 
-/* Calendar Styles */
+/* ============================================
+   CALENDAR STYLES - FIXED FOR SMALL SCREENS
+   ============================================ */
 .calendar-section {
-    margin-bottom: 30px;
-    padding: 20px;
+    margin-bottom: 20px;
+    padding: 15px;
     background: #f8f9fa;
     border-radius: 15px;
     box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-@media (max-width: 1024px) {
-    .calendar-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .calendar-grid {
-        grid-template-columns: 1fr;
-    }
+    gap: 15px;
 }
 
 .month-card {
     background: white;
     border-radius: 12px;
-    padding: 15px;
+    padding: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease;
+    min-width: 0;
+    overflow: hidden;
 }
 
 .month-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-3px);
 }
 
 .month-title {
     text-align: center;
     font-weight: 700;
-    font-size: 1.2rem;
-    margin-bottom: 10px;
-    padding: 5px;
+    font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+    margin-bottom: 8px;
+    padding: 4px;
     border-radius: 8px;
     color: white;
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
@@ -133,34 +139,38 @@ header {
 .month-days-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 3px;
+    gap: 2px;
 }
 
 .day-header {
     text-align: center;
-    font-size: 0.7rem;
+    font-size: clamp(0.45rem, 0.8vw, 0.7rem);
     font-weight: 700;
     color: #7f8c8d;
-    padding: 3px;
+    padding: 2px;
 }
 
 .day-cell {
     text-align: center;
-    font-size: 0.8rem;
-    padding: 4px;
+    font-size: clamp(0.55rem, 0.9vw, 0.8rem);
+    padding: clamp(2px, 0.5vw, 4px);
     border-radius: 4px;
     background: #f8f9fa;
     cursor: pointer;
     transition: all 0.2s ease;
     font-weight: 500;
-    min-height: 25px;
+    min-height: clamp(18px, 3vw, 25px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .day-cell:hover {
     transform: scale(1.1);
+    z-index: 1;
 }
 
-/* Calendar Status Colors - FIXED with !important */
+/* Calendar Status Colors */
 .day-cell.status-done {
     background: #2ECC71 !important;
     color: white !important;
@@ -181,10 +191,13 @@ header {
     cursor: default;
 }
 
-/* Table Styles */
+/* ============================================
+   TABLE STYLES
+   ============================================ */
 .table-section {
-    margin-bottom: 30px;
+    margin-bottom: 20px;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .table-container {
@@ -192,12 +205,14 @@ header {
     border-radius: 15px;
     overflow: hidden;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    min-width: 0;
 }
 
 #workTable {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.9rem;
+    font-size: clamp(0.6rem, 1vw, 0.9rem);
+    min-width: 500px;
 }
 
 #workTable thead {
@@ -206,16 +221,17 @@ header {
 }
 
 #workTable th {
-    padding: 12px 10px;
+    padding: clamp(6px, 1vw, 12px) clamp(4px, 0.8vw, 10px);
     text-align: left;
     font-weight: 700;
     text-transform: uppercase;
-    font-size: 0.8rem;
-    letter-spacing: 0.5px;
+    font-size: clamp(0.5rem, 0.8vw, 0.8rem);
+    letter-spacing: 0.3px;
+    white-space: nowrap;
 }
 
 #workTable td {
-    padding: 8px 10px;
+    padding: clamp(4px, 0.8vw, 8px) clamp(3px, 0.6vw, 10px);
     border-bottom: 1px solid #ecf0f1;
     vertical-align: middle;
 }
@@ -236,19 +252,23 @@ header {
     background: #f0f7ff;
 }
 
-/* Table Cell Styles */
+/* ============================================
+   TABLE CELL STYLES
+   ============================================ */
 .sno-cell {
     font-weight: 700;
     color: #2C3E50;
     text-align: center;
+    min-width: 30px;
 }
 
 .date-cell input[type="date"] {
     width: 100%;
-    padding: 5px 8px;
+    min-width: 80px;
+    padding: clamp(3px, 0.5vw, 5px) clamp(4px, 0.6vw, 8px);
     border: 2px solid #e0e0e0;
     border-radius: 6px;
-    font-size: 0.85rem;
+    font-size: clamp(0.55rem, 0.8vw, 0.85rem);
     transition: border-color 0.3s ease;
 }
 
@@ -259,16 +279,17 @@ header {
 
 .details-cell textarea {
     width: 100%;
-    min-height: 40px;
-    max-height: 200px;
-    padding: 5px 8px;
+    min-height: 30px;
+    max-height: 150px;
+    padding: clamp(3px, 0.5vw, 5px) clamp(4px, 0.6vw, 8px);
     border: 2px solid #e0e0e0;
     border-radius: 6px;
-    font-size: 0.85rem;
+    font-size: clamp(0.55rem, 0.8vw, 0.85rem);
     resize: vertical;
     font-family: 'Roboto', sans-serif;
     transition: border-color 0.3s ease;
     overflow-y: auto;
+    min-width: 80px;
 }
 
 .details-cell textarea:focus {
@@ -289,15 +310,16 @@ header {
     transform: translateX(-50%);
     background: #2C3E50;
     color: white;
-    padding: 10px 15px;
+    padding: 8px 12px;
     border-radius: 8px;
-    font-size: 0.85rem;
+    font-size: clamp(0.6rem, 0.8vw, 0.85rem);
     white-space: pre-wrap;
-    max-width: 300px;
+    max-width: 250px;
     z-index: 1000;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
     opacity: 0;
     transition: opacity 0.3s ease, visibility 0.3s ease;
+    word-break: break-word;
 }
 
 .details-cell .tooltip-text::after {
@@ -317,10 +339,11 @@ header {
 
 .price-cell input[type="number"] {
     width: 100%;
-    padding: 5px 8px;
+    min-width: 60px;
+    padding: clamp(3px, 0.5vw, 5px) clamp(4px, 0.6vw, 8px);
     border: 2px solid #e0e0e0;
     border-radius: 6px;
-    font-size: 0.85rem;
+    font-size: clamp(0.55rem, 0.8vw, 0.85rem);
     transition: border-color 0.3s ease;
 }
 
@@ -333,19 +356,24 @@ header {
     font-weight: 700;
     color: #2C3E50;
     text-align: center;
-    font-size: 1rem;
+    font-size: clamp(0.6rem, 0.9vw, 1rem);
+    min-width: 60px;
 }
 
-/* Status Checkboxes */
+/* ============================================
+   STATUS CHECKBOXES
+   ============================================ */
 .status-cell {
     text-align: center;
+    min-width: 100px;
 }
 
 .status-group {
     display: flex;
-    gap: 8px;
+    gap: clamp(3px, 0.5vw, 8px);
     justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
 }
 
 .status-checkbox {
@@ -354,10 +382,10 @@ header {
     align-items: center;
     gap: 2px;
     cursor: pointer;
-    padding: 3px 6px;
+    padding: clamp(2px, 0.3vw, 3px) clamp(3px, 0.4vw, 6px);
     border-radius: 4px;
     transition: all 0.2s ease;
-    font-size: 0.55rem;
+    font-size: clamp(0.4rem, 0.6vw, 0.55rem);
     font-weight: 700;
     text-transform: uppercase;
 }
@@ -371,15 +399,15 @@ header {
 }
 
 .status-checkbox .checkmark {
-    width: 28px;
-    height: 28px;
+    width: clamp(20px, 3vw, 28px);
+    height: clamp(20px, 3vw, 28px);
     border: 2px solid #bdc3c7;
     border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.3s ease;
-    font-size: 1.2rem;
+    font-size: clamp(0.8rem, 1.2vw, 1.2rem);
     background: white;
 }
 
@@ -406,7 +434,6 @@ header {
     border-color: #3498DB;
 }
 
-/* Blue question mark fix */
 .status-checkbox.thinking .checkmark {
     color: #3498DB;
 }
@@ -416,7 +443,7 @@ header {
 }
 
 .status-checkbox .status-label {
-    font-size: 0.55rem;
+    font-size: clamp(0.35rem, 0.5vw, 0.55rem);
     font-weight: 700;
     color: #7f8c8d;
     text-transform: uppercase;
@@ -435,23 +462,26 @@ header {
     color: #3498DB;
 }
 
-/* Action Buttons */
+/* ============================================
+   ACTION BUTTONS
+   ============================================ */
 .action-cell {
     text-align: center;
     white-space: nowrap;
+    min-width: 90px;
 }
 
 .btn-save {
     background: linear-gradient(135deg, #2ECC71, #27AE60);
     color: white;
     border: none;
-    padding: 6px 12px;
+    padding: clamp(4px, 0.6vw, 6px) clamp(6px, 0.8vw, 12px);
     border-radius: 6px;
     cursor: pointer;
-    font-size: 0.8rem;
+    font-size: clamp(0.5rem, 0.7vw, 0.8rem);
     font-weight: 700;
     transition: all 0.3s ease;
-    margin-right: 4px;
+    margin-right: clamp(2px, 0.3vw, 4px);
 }
 
 .btn-save:hover {
@@ -472,10 +502,10 @@ header {
     background: linear-gradient(135deg, #E74C3C, #C0392B);
     color: white;
     border: none;
-    padding: 6px 12px;
+    padding: clamp(4px, 0.6vw, 6px) clamp(6px, 0.8vw, 12px);
     border-radius: 6px;
     cursor: pointer;
-    font-size: 0.8rem;
+    font-size: clamp(0.5rem, 0.7vw, 0.8rem);
     font-weight: 700;
     transition: all 0.3s ease;
 }
@@ -489,10 +519,33 @@ header {
     transform: scale(0.95);
 }
 
-/* Important Note */
+/* ============================================
+   SCROLL HINT
+   ============================================ */
+.scroll-hint {
+    display: none;
+    text-align: center;
+    font-size: 0.6rem;
+    color: #3498DB;
+    padding: 6px;
+    background: rgba(52, 152, 219, 0.08);
+    border-radius: 0 0 10px 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    animation: scrollPulse 2s infinite;
+}
+
+@keyframes scrollPulse {
+    0%, 100% { opacity: 0.6; transform: translateX(0); }
+    50% { opacity: 1; transform: translateX(5px); }
+}
+
+/* ============================================
+   IMPORTANT NOTE
+   ============================================ */
 .note-section {
-    margin: 30px 0;
-    padding: 20px;
+    margin: 20px 0;
+    padding: 15px;
     background: #f8f9fa;
     border-radius: 15px;
     box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
@@ -500,19 +553,19 @@ header {
 
 .note-section h3 {
     color: #2C3E50;
-    margin-bottom: 10px;
-    font-size: 1.3rem;
+    margin-bottom: 8px;
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
     font-weight: 700;
 }
 
 #importantNote {
     width: 100%;
-    min-height: 100px;
-    padding: 12px;
+    min-height: clamp(60px, 10vw, 100px);
+    padding: clamp(8px, 1vw, 12px);
     border: 2px solid #e0e0e0;
     border-radius: 10px;
     font-family: 'Roboto', sans-serif;
-    font-size: 0.95rem;
+    font-size: clamp(0.8rem, 1vw, 0.95rem);
     resize: vertical;
     transition: border-color 0.3s ease;
 }
@@ -522,39 +575,45 @@ header {
     outline: none;
 }
 
-/* Footer */
+/* ============================================
+   FOOTER
+   ============================================ */
 footer {
-    margin-top: 40px;
-    padding-top: 20px;
+    margin-top: 30px;
+    padding-top: 15px;
     border-top: 3px solid #3498DB;
     text-align: center;
 }
 
 .footer-text {
     font-family: 'Great Vibes', cursive;
-    font-size: 3rem;
+    font-size: clamp(1.8rem, 5vw, 3rem);
     font-weight: 900;
     background: linear-gradient(45deg, #f1c40f, #e67e22, #e74c3c);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
-    letter-spacing: 3px;
+    letter-spacing: 2px;
 }
 
-/* Toast Notification */
+/* ============================================
+   TOAST NOTIFICATION
+   ============================================ */
 .toast {
     position: fixed;
-    bottom: 30px;
-    right: 30px;
-    padding: 15px 25px;
+    bottom: clamp(10px, 2vw, 30px);
+    right: clamp(10px, 2vw, 30px);
+    padding: clamp(10px, 1.5vw, 15px) clamp(15px, 2vw, 25px);
     border-radius: 10px;
     color: white;
     font-weight: 500;
+    font-size: clamp(0.7rem, 1vw, 0.9rem);
     box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
     transform: translateY(100px);
     opacity: 0;
     transition: all 0.5s ease;
     z-index: 9999;
+    max-width: 90vw;
 }
 
 .toast.show {
@@ -574,100 +633,12 @@ footer {
     background: linear-gradient(135deg, #3498DB, #2980B9);
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-    .container {
-        padding: 15px;
-    }
-
-    .main-title {
-        font-size: 2rem;
-    }
-
-    #workTable {
-        font-size: 0.75rem;
-    }
-
-    #workTable th,
-    #workTable td {
-        padding: 5px 4px;
-    }
-
-    .status-group {
-        flex-direction: column;
-        gap: 3px;
-    }
-
-    .status-checkbox {
-        font-size: 0.5rem;
-        padding: 2px 4px;
-    }
-
-    .status-checkbox .checkmark {
-        width: 22px;
-        height: 22px;
-        font-size: 1rem;
-    }
-
-    .btn-save,
-    .btn-delete {
-        padding: 4px 8px;
-        font-size: 0.65rem;
-    }
-
-    .footer-text {
-        font-size: 2.2rem;
-    }
-
-    .save-indicator {
-        padding: 5px 10px;
-        font-size: 0.75rem;
-    }
-
-    #saveStatus {
-        font-size: 0.7rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .main-title {
-        font-size: 1.5rem;
-    }
-
-    header {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .save-indicator {
-        width: 100%;
-        justify-content: center;
-    }
-
-    #workTable {
-        font-size: 0.6rem;
-    }
-
-    #workTable th,
-    #workTable td {
-        padding: 3px 2px;
-    }
-
-    .status-checkbox .checkmark {
-        width: 18px;
-        height: 18px;
-        font-size: 0.8rem;
-    }
-
-    .footer-text {
-        font-size: 1.8rem;
-    }
-}
-
-/* Scrollbar Styling */
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -682,4 +653,554 @@ footer {
 
 ::-webkit-scrollbar-thumb:hover {
     background: #2980B9;
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
+
+/* Large Screens (1200px+) */
+@media (min-width: 1200px) {
+    .container { padding: 30px; }
+    .calendar-grid { gap: 20px; }
+}
+
+/* Tablets & Small Laptops (769px - 1024px) */
+@media (max-width: 1024px) {
+    .container { padding: 20px; }
+    #workTable { 
+        font-size: 0.8rem;
+        min-width: 600px;
+    }
+    .calendar-grid { gap: 15px; }
+}
+
+/* Mobile Landscape (481px - 768px) */
+@media (max-width: 768px) {
+    body { padding: 8px; }
+    .container {
+        padding: 12px;
+        border-radius: 15px;
+    }
+    
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .main-title {
+        font-size: clamp(1.4rem, 4vw, 2rem);
+        white-space: nowrap;
+    }
+    
+    .save-indicator {
+        align-self: flex-start;
+        padding: 4px 10px;
+    }
+    
+    #workTable {
+        font-size: 0.7rem;
+        min-width: 500px;
+    }
+    
+    .calendar-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    .status-group { gap: 4px; }
+    .status-checkbox .checkmark {
+        width: 22px;
+        height: 22px;
+        font-size: 0.9rem;
+    }
+    
+    .btn-save,
+    .btn-delete {
+        padding: 3px 6px;
+        font-size: 0.6rem;
+    }
+    
+    .footer-text { font-size: 2rem; }
+}
+
+/* ============================================
+   SMALL SCREEN OPTIMIZATION (270px - 627px)
+   ============================================ */
+
+/* FOR SCREENS BELOW 628px */
+@media (max-width: 627px) {
+    body { padding: 5px; }
+    .container {
+        padding: 8px;
+        border-radius: 12px;
+    }
+    
+    /* Header - Keep title in one line */
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 5px;
+        padding-bottom: 10px;
+        flex-wrap: nowrap;
+    }
+    
+    .main-title {
+        font-size: clamp(0.7rem, 2.5vw, 1rem) !important;
+        white-space: nowrap !important;
+        letter-spacing: 0.5px !important;
+        flex-shrink: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .save-indicator {
+        padding: 2px 6px !important;
+        gap: 4px !important;
+        flex-shrink: 0;
+    }
+    
+    .save-dot {
+        width: 6px !important;
+        height: 6px !important;
+    }
+    
+    #saveStatus {
+        font-size: 0.45rem !important;
+    }
+    
+    /* Calendar - Fix overlapping */
+    .calendar-section {
+        padding: 8px !important;
+        margin-bottom: 12px !important;
+    }
+    
+    .calendar-grid {
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+    }
+    
+    .month-card {
+        padding: 8px !important;
+        border-radius: 8px !important;
+    }
+    
+    .month-title {
+        font-size: 0.7rem !important;
+        padding: 3px !important;
+        margin-bottom: 5px !important;
+    }
+    
+    .day-header {
+        font-size: 0.35rem !important;
+        padding: 1px !important;
+    }
+    
+    .day-cell {
+        font-size: 0.4rem !important;
+        padding: 2px 1px !important;
+        min-height: 14px !important;
+        border-radius: 3px !important;
+    }
+    
+    /* Enable smooth horizontal scrolling for table */
+    .table-section {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scroll-behavior: smooth !important;
+        margin: 0 -5px !important;
+        padding: 0 5px !important;
+    }
+    
+    .table-container {
+        overflow: visible !important;
+        border-radius: 10px !important;
+        min-width: 100% !important;
+    }
+    
+    /* Show scroll hint on small screens */
+    .scroll-hint {
+        display: block !important;
+        font-size: 0.45rem !important;
+        padding: 4px !important;
+    }
+    
+    /* Table becomes scrollable horizontally */
+    #workTable {
+        min-width: 500px !important;
+        font-size: 0.5rem !important;
+        display: table !important;
+        width: 100% !important;
+    }
+    
+    /* Keep headers visible */
+    #workTable thead {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 10 !important;
+    }
+    
+    #workTable th {
+        padding: 4px 3px !important;
+        font-size: 0.4rem !important;
+        white-space: nowrap !important;
+        min-width: 45px !important;
+    }
+    
+    /* Column widths for small screens */
+    #workTable th:nth-child(1) { min-width: 30px !important; } /* S.No */
+    #workTable th:nth-child(2) { min-width: 70px !important; } /* Date */
+    #workTable th:nth-child(3) { min-width: 90px !important; } /* Details */
+    #workTable th:nth-child(4) { min-width: 50px !important; } /* Price */
+    #workTable th:nth-child(5) { min-width: 55px !important; } /* Total */
+    #workTable th:nth-child(6) { min-width: 90px !important; } /* Status */
+    #workTable th:nth-child(7) { min-width: 70px !important; } /* Actions */
+    
+    /* Table cells */
+    #workTable td {
+        padding: 3px 2px !important;
+        font-size: 0.45rem !important;
+        vertical-align: middle !important;
+    }
+    
+    /* S.No column */
+    .sno-cell {
+        font-size: 0.45rem !important;
+        min-width: 25px !important;
+    }
+    
+    /* Date input */
+    .date-cell input[type="date"] {
+        min-width: 60px !important;
+        font-size: 0.4rem !important;
+        padding: 1px 2px !important;
+        border-width: 1.5px !important;
+    }
+    
+    /* Details textarea */
+    .details-cell textarea {
+        min-height: 24px !important;
+        max-height: 70px !important;
+        min-width: 70px !important;
+        font-size: 0.4rem !important;
+        padding: 1px 2px !important;
+        border-width: 1.5px !important;
+    }
+    
+    /* Price input */
+    .price-cell input[type="number"] {
+        min-width: 40px !important;
+        font-size: 0.4rem !important;
+        padding: 1px 2px !important;
+        border-width: 1.5px !important;
+    }
+    
+    /* Total cell */
+    .total-cell {
+        font-size: 0.45rem !important;
+        min-width: 40px !important;
+        font-weight: 700 !important;
+    }
+    
+    /* Status column - Keep compact but visible */
+    .status-cell {
+        min-width: 75px !important;
+        padding: 2px !important;
+    }
+    
+    .status-group {
+        gap: 2px !important;
+        flex-wrap: nowrap !important;
+    }
+    
+    .status-checkbox {
+        font-size: 0.25rem !important;
+        padding: 1px 2px !important;
+        gap: 1px !important;
+    }
+    
+    .status-checkbox .checkmark {
+        width: 14px !important;
+        height: 14px !important;
+        font-size: 0.5rem !important;
+        border-width: 1.5px !important;
+        border-radius: 3px !important;
+    }
+    
+    .status-checkbox .status-label {
+        font-size: 0.2rem !important;
+        letter-spacing: 0.2px !important;
+    }
+    
+    /* Action buttons - Make them visible and clickable */
+    .action-cell {
+        min-width: 60px !important;
+        padding: 2px !important;
+        white-space: nowrap !important;
+    }
+    
+    .btn-save {
+        padding: 2px 3px !important;
+        font-size: 0.35rem !important;
+        border-radius: 3px !important;
+        margin-right: 1px !important;
+        min-width: 25px !important;
+    }
+    
+    .btn-delete {
+        padding: 2px 3px !important;
+        font-size: 0.35rem !important;
+        border-radius: 3px !important;
+        min-width: 25px !important;
+    }
+    
+    /* Important Note */
+    .note-section {
+        padding: 8px !important;
+        margin: 10px 0 !important;
+    }
+    
+    .note-section h3 {
+        font-size: 0.75rem !important;
+        margin-bottom: 4px !important;
+    }
+    
+    #importantNote {
+        min-height: 40px !important;
+        font-size: 0.6rem !important;
+        padding: 4px !important;
+        border-width: 1.5px !important;
+    }
+    
+    /* Footer */
+    footer {
+        margin-top: 15px !important;
+        padding-top: 8px !important;
+    }
+    
+    .footer-text {
+        font-size: 1.2rem !important;
+        letter-spacing: 0.5px !important;
+    }
+    
+    /* Toast */
+    .toast {
+        bottom: 5px !important;
+        right: 5px !important;
+        padding: 5px 8px !important;
+        font-size: 0.5rem !important;
+        border-radius: 6px !important;
+        max-width: 80vw !important;
+    }
+}
+
+/* ============================================
+   ULTRA SMALL SCREENS (270px - 399px)
+   ============================================ */
+@media (max-width: 399px) {
+    .container {
+        padding: 5px !important;
+        border-radius: 8px !important;
+    }
+    
+    .main-title {
+        font-size: clamp(0.6rem, 2vw, 0.8rem) !important;
+        letter-spacing: 0.3px !important;
+    }
+    
+    .calendar-section {
+        padding: 5px !important;
+    }
+    
+    .month-card {
+        padding: 5px !important;
+    }
+    
+    .month-title {
+        font-size: 0.6rem !important;
+        padding: 2px !important;
+    }
+    
+    .day-header {
+        font-size: 0.3rem !important;
+    }
+    
+    .day-cell {
+        font-size: 0.35rem !important;
+        padding: 1px !important;
+        min-height: 12px !important;
+    }
+    
+    #workTable {
+        min-width: 420px !important;
+        font-size: 0.4rem !important;
+    }
+    
+    #workTable th {
+        padding: 3px 2px !important;
+        font-size: 0.35rem !important;
+        min-width: 35px !important;
+    }
+    
+    #workTable td {
+        padding: 2px 1px !important;
+        font-size: 0.35rem !important;
+    }
+    
+    .date-cell input[type="date"] {
+        min-width: 50px !important;
+        font-size: 0.35rem !important;
+        padding: 1px !important;
+    }
+    
+    .details-cell textarea {
+        min-height: 18px !important;
+        min-width: 50px !important;
+        font-size: 0.35rem !important;
+        padding: 1px !important;
+    }
+    
+    .price-cell input[type="number"] {
+        min-width: 30px !important;
+        font-size: 0.35rem !important;
+        padding: 1px !important;
+    }
+    
+    .total-cell {
+        font-size: 0.35rem !important;
+        min-width: 30px !important;
+    }
+    
+    .status-cell {
+        min-width: 65px !important;
+    }
+    
+    .status-checkbox .checkmark {
+        width: 12px !important;
+        height: 12px !important;
+        font-size: 0.4rem !important;
+    }
+    
+    .status-checkbox .status-label {
+        font-size: 0.18rem !important;
+    }
+    
+    .action-cell {
+        min-width: 50px !important;
+    }
+    
+    .btn-save {
+        padding: 1px 2px !important;
+        font-size: 0.3rem !important;
+        min-width: 20px !important;
+    }
+    
+    .btn-delete {
+        padding: 1px 2px !important;
+        font-size: 0.3rem !important;
+        min-width: 20px !important;
+    }
+    
+    .scroll-hint {
+        font-size: 0.35rem !important;
+        padding: 3px !important;
+    }
+    
+    .footer-text {
+        font-size: 1rem !important;
+    }
+    
+    #importantNote {
+        min-height: 30px !important;
+        font-size: 0.5rem !important;
+        padding: 3px !important;
+    }
+}
+
+/* ============================================
+   TOUCH DEVICE OPTIMIZATION
+   ============================================ */
+@media (hover: none) and (max-width: 627px) {
+    /* Larger touch targets for buttons */
+    .btn-save,
+    .btn-delete {
+        padding: 4px 6px !important;
+        min-height: 28px !important;
+        min-width: 35px !important;
+        font-size: 0.5rem !important;
+    }
+    
+    .status-checkbox .checkmark {
+        width: 18px !important;
+        height: 18px !important;
+        font-size: 0.65rem !important;
+    }
+    
+    /* Better touch scrolling */
+    .table-section {
+        -webkit-overflow-scrolling: touch !important;
+        scroll-behavior: smooth !important;
+    }
+    
+    .calendar-section {
+        -webkit-overflow-scrolling: touch !important;
+    }
+}
+
+/* ============================================
+   LANDSCAPE MODE FOR SMALL SCREENS
+   ============================================ */
+@media (max-width: 627px) and (orientation: landscape) {
+    .calendar-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+    }
+    
+    .month-card {
+        padding: 6px !important;
+    }
+    
+    .month-title {
+        font-size: 0.65rem !important;
+    }
+    
+    .day-cell {
+        font-size: 0.4rem !important;
+        min-height: 16px !important;
+    }
+    
+    #workTable {
+        min-width: 480px !important;
+        font-size: 0.45rem !important;
+    }
+    
+    .table-section {
+        max-height: 60vh !important;
+    }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+    body { background: white; padding: 0; }
+    .container {
+        box-shadow: none;
+        border-radius: 0;
+    }
+    .btn-save,
+    .btn-delete,
+    .save-indicator,
+    .scroll-hint { display: none !important; }
+    .calendar-section { break-inside: avoid; }
+    .table-section { break-inside: avoid; }
+}
+
+/* ============================================
+   DARK MODE SUPPORT (Optional)
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+    /* Add dark mode styles if desired */
 }

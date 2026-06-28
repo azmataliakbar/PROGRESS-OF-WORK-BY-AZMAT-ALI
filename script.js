@@ -1,4 +1,6 @@
-// State Management
+// ============================================
+// STATE MANAGEMENT
+// ============================================
 let appState = {
     rows: [],
     note: '',
@@ -8,7 +10,9 @@ let appState = {
 let saveTimer = null;
 let isSaving = false;
 
-// DOM Elements
+// ============================================
+// DOM ELEMENTS
+// ============================================
 const tableBody = document.getElementById('tableBody');
 const calendarGrid = document.getElementById('calendarGrid');
 const importantNote = document.getElementById('importantNote');
@@ -16,7 +20,9 @@ const saveStatus = document.getElementById('saveStatus');
 const saveDot = document.querySelector('.save-dot');
 const toast = document.getElementById('toast');
 
-// Calendar Data - 6 months in 2 rows
+// ============================================
+// CALENDAR DATA - 6 months in 2 rows
+// ============================================
 const months = [
     { name: 'July', year: 2026, month: 6, color: '#FF6B6B' },
     { name: 'August', year: 2026, month: 7, color: '#4ECDC4' },
@@ -26,7 +32,9 @@ const months = [
     { name: 'December', year: 2026, month: 11, color: '#54A0FF' }
 ];
 
-// Initialize App
+// ============================================
+// INITIALIZE APP
+// ============================================
 document.addEventListener('DOMContentLoaded', () => {
     loadData();
     renderCalendar();
@@ -35,9 +43,15 @@ document.addEventListener('DOMContentLoaded', () => {
     startAutoSave();
     // Force calendar update after everything loads
     setTimeout(() => updateCalendar(), 500);
+    // Log app info
+    console.log('🚀 PROGRESS OF WORK - App Loaded Successfully!');
+    console.log(`📱 Screen Width: ${window.innerWidth}px`);
+    console.log(`📅 Tracking ${months.length} months`);
 });
 
-// Data Management
+// ============================================
+// DATA MANAGEMENT
+// ============================================
 function loadData() {
     const saved = localStorage.getItem('workProgressData');
     if (saved) {
@@ -46,11 +60,13 @@ function loadData() {
             appState = data;
             importantNote.value = data.note || '';
             updateSaveIndicator(true);
+            console.log('📂 Data loaded from LocalStorage');
         } catch (e) {
-            console.error('Error loading data:', e);
+            console.error('❌ Error loading data:', e);
             initializeEmptyState();
         }
     } else {
+        console.log('📂 No saved data found, initializing new state');
         initializeEmptyState();
     }
 }
@@ -85,7 +101,7 @@ function saveData() {
     appState.lastSaved = new Date().toISOString();
     localStorage.setItem('workProgressData', JSON.stringify(appState));
     updateSaveIndicator(true);
-    showToast('Data saved successfully!', 'success');
+    showToast('💾 Data saved successfully!', 'success');
 }
 
 function autoSave() {
@@ -104,6 +120,7 @@ function autoSave() {
 
 function startAutoSave() {
     saveTimer = setInterval(autoSave, 5000);
+    console.log('⏰ Auto-save enabled (every 5 seconds)');
 }
 
 function updateSaveIndicator(saved) {
@@ -116,7 +133,9 @@ function updateSaveIndicator(saved) {
     }
 }
 
-// Calendar Rendering
+// ============================================
+// CALENDAR RENDERING
+// ============================================
 function renderCalendar() {
     calendarGrid.innerHTML = '';
     months.forEach(monthData => {
@@ -125,6 +144,7 @@ function renderCalendar() {
     });
     // Update calendar colors after rendering
     setTimeout(() => updateCalendar(), 100);
+    console.log('📅 Calendar rendered');
 }
 
 function createMonthCard(monthData) {
@@ -175,7 +195,9 @@ function createMonthCard(monthData) {
     return card;
 }
 
-// CRITICAL FIX: Get date status from all rows - checks ALL rows properly
+// ============================================
+// DATE STATUS - CRITICAL FOR CALENDAR COLORS
+// ============================================
 function getDateStatus(dateStr) {
     // Find ANY row with matching date and non-none status
     for (let i = 0; i < appState.rows.length; i++) {
@@ -187,7 +209,9 @@ function getDateStatus(dateStr) {
     return 'none';
 }
 
-// Table Rendering
+// ============================================
+// TABLE RENDERING
+// ============================================
 function renderTable() {
     tableBody.innerHTML = '';
     appState.rows.forEach((row, index) => {
@@ -197,9 +221,12 @@ function renderTable() {
     updateTotals();
     // Update calendar after table render
     setTimeout(() => updateCalendar(), 100);
+    console.log(`📊 Table rendered with ${appState.rows.length} rows`);
 }
 
-// Create row element with proper event handling
+// ============================================
+// CREATE ROW ELEMENT
+// ============================================
 function createRowElement(row, index) {
     const tr = document.createElement('tr');
     tr.dataset.id = row.id;
@@ -272,7 +299,7 @@ function createRowElement(row, index) {
     totalTd.textContent = row.total.toFixed(2);
     tr.appendChild(totalTd);
 
-    // Status - FIXED with blue question mark and proper event handling
+    // Status
     const statusTd = document.createElement('td');
     statusTd.className = 'status-cell';
     const statusGroup = document.createElement('div');
@@ -292,7 +319,7 @@ function createRowElement(row, index) {
         checkbox.type = 'checkbox';
         checkbox.checked = row.status === s.value;
         
-        // CRITICAL FIX: Proper checkbox change handler
+        // CRITICAL: Proper checkbox change handler
         checkbox.addEventListener('change', function(e) {
             // Get the current row's data
             const currentRow = appState.rows.find(r => r.id == tr.dataset.id);
@@ -372,7 +399,9 @@ function createRowElement(row, index) {
     return tr;
 }
 
-// Update Tooltip
+// ============================================
+// UPDATE TOOLTIP
+// ============================================
 function updateTooltip(textarea) {
     const parent = textarea.parentElement;
     const tooltip = parent.querySelector('.tooltip-text');
@@ -381,7 +410,9 @@ function updateTooltip(textarea) {
     }
 }
 
-// Update Totals
+// ============================================
+// UPDATE TOTALS
+// ============================================
 function updateTotals() {
     let runningTotal = 0;
     appState.rows.forEach(row => {
@@ -400,7 +431,9 @@ function updateTotals() {
     });
 }
 
-// CRITICAL FIX: Update Calendar with proper colors
+// ============================================
+// CRITICAL: UPDATE CALENDAR COLORS
+// ============================================
 function updateCalendar() {
     console.log('🔄 Updating calendar colors...');
     const dayCells = document.querySelectorAll('.day-cell:not(.empty)');
@@ -422,15 +455,12 @@ function updateCalendar() {
         if (status === 'done') {
             cell.classList.add('status-done');
             greenCount++;
-            console.log(`✅ ${date} → DONE (Green)`);
         } else if (status === 'not-done') {
             cell.classList.add('status-not-done');
             redCount++;
-            console.log(`❌ ${date} → NOT DONE (Red)`);
         } else if (status === 'thinking') {
             cell.classList.add('status-thinking');
             blueCount++;
-            console.log(`❓ ${date} → THINKING (Blue)`);
         } else {
             noStatusCount++;
             // Keep default background
@@ -439,11 +469,12 @@ function updateCalendar() {
         }
     });
     
-    console.log(`📊 Calendar Summary: ${greenCount} Green, ${redCount} Red, ${blueCount} Blue, ${noStatusCount} No Status`);
-    console.log('✅ Calendar update complete!');
+    console.log(`📊 Calendar Summary: ${greenCount} Green ✅, ${redCount} Red ❌, ${blueCount} Blue ❓, ${noStatusCount} No Status`);
 }
 
-// Delete Row
+// ============================================
+// DELETE ROW
+// ============================================
 function deleteRow(id) {
     const index = appState.rows.findIndex(row => row.id === id);
     if (index !== -1) {
@@ -459,11 +490,13 @@ function deleteRow(id) {
         }
         renderTable();
         saveData();
-        showToast('Row deleted successfully!', 'info');
+        showToast('🗑️ Row deleted successfully!', 'info');
     }
 }
 
-// Add Row
+// ============================================
+// ADD ROW
+// ============================================
 function addRow() {
     const lastSno = appState.rows.length;
     const newRow = createEmptyRow(lastSno + 1);
@@ -472,7 +505,9 @@ function addRow() {
     autoSave();
 }
 
-// Check if we need to add row (when editing 3rd last row)
+// ============================================
+// CHECK AND ADD ROW (3rd last row trigger)
+// ============================================
 function checkAndAddRow() {
     const rows = appState.rows;
     const emptyRows = rows.filter(r => !r.date && !r.details && !r.price);
@@ -484,10 +519,13 @@ function checkAndAddRow() {
             appState.rows.push(createEmptyRow(lastSno + 1));
         }
         renderTable();
+        console.log('📊 New rows added automatically');
     }
 }
 
-// Event Listeners with proper date handling
+// ============================================
+// EVENT LISTENERS
+// ============================================
 function setupEventListeners() {
     // Important note auto-save
     importantNote.addEventListener('input', () => {
@@ -499,7 +537,7 @@ function setupEventListeners() {
         if ((e.ctrlKey || e.metaKey) && e.key === 's') {
             e.preventDefault();
             saveData();
-            showToast('Manual save triggered!', 'success');
+            showToast('💾 Manual save triggered!', 'success');
         }
     });
 
@@ -537,9 +575,13 @@ function setupEventListeners() {
             }
         }
     });
+
+    console.log('🎯 Event listeners set up');
 }
 
-// Toast Notification
+// ============================================
+// TOAST NOTIFICATION
+// ============================================
 function showToast(message, type = 'info') {
     toast.textContent = message;
     toast.className = `toast ${type}`;
@@ -550,35 +592,81 @@ function showToast(message, type = 'info') {
     }, 3000);
 }
 
-// Save on page unload
+// ============================================
+// SAVE ON PAGE UNLOAD
+// ============================================
 window.addEventListener('beforeunload', () => {
     autoSave();
+    console.log('💾 Data saved before page unload');
 });
 
-// Force a calendar update every 5 seconds (safety net)
+// ============================================
+// FORCE CALENDAR UPDATE EVERY 5 SECONDS (Safety Net)
+// ============================================
 setInterval(() => {
     updateCalendar();
 }, 5000);
 
-// Export functions for debugging (optional)
+// ============================================
+// MOBILE ENHANCEMENTS
+// ============================================
+
+// Auto-zoom fix for mobile inputs
+document.addEventListener('focusin', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+        // Don't zoom on mobile
+        if (window.innerWidth < 768) {
+            setTimeout(function() {
+                e.target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 300);
+        }
+    }
+});
+
+// Fix for mobile touch events
+document.addEventListener('touchstart', function() {
+    // Improve touch response
+}, { passive: true });
+
+// Prevent zoom on double tap (iOS)
+let lastTouchEnd = 0;
+document.addEventListener('touchend', function(e) {
+    const now = Date.now();
+    if (now - lastTouchEnd <= 300) {
+        e.preventDefault();
+    }
+    lastTouchEnd = now;
+}, { passive: false });
+
+// ============================================
+// WINDOW RESIZE HANDLER
+// ============================================
+let resizeTimeout;
+window.addEventListener('resize', function() {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+        console.log(`📱 Window resized to: ${window.innerWidth}px`);
+        // Re-render calendar if needed for responsive layout
+        if (window.innerWidth < 480) {
+            // Mobile view adjustments
+        }
+    }, 250);
+});
+
+// ============================================
+// EXPORT FOR DEBUGGING
+// ============================================
 window.debug = {
     appState,
     saveData,
     loadData,
     renderTable,
     updateCalendar,
-    getDateStatus
+    getDateStatus,
+    months
 };
 
-console.log('🚀 App loaded successfully!');
-console.log('📅 Calendar months:', months);
-console.log('');
-console.log('📋 HOW TO TEST CALENDAR COLORS:');
-console.log('1. Enter a date in any row (e.g., 2026-07-15)');
-console.log('2. Click one of the checkboxes:');
-console.log('   ✅ YES → Date turns GREEN');
-console.log('   ❌ NO → Date turns RED');  
-console.log('   ❓ WAIT → Date turns BLUE');
-console.log('3. Check the calendar above!');
-console.log('');
-console.log('🔍 Open Developer Tools (F12) to see detailed logs');
+console.log('✅ PROGRESS OF WORK - Ready to use!');
+console.log('🔍 For debugging, use: window.debug');
+console.log('📱 Mobile enhancements enabled!');
+console.log(`📐 Current screen width: ${window.innerWidth}px`);

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Progress Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1 class="main-title">📋 PROGRESS OF WORK</h1>
+            <div class="save-indicator" id="saveIndicator">
+                <span class="save-dot"></span>
+                <span id="saveStatus">Auto-Saving...</span>
+            </div>
+        </header>
+
+        <!-- Calendar Section -->
+        <section class="calendar-section">
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Months will be rendered by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Main Table Section -->
+        <section class="table-section">
+            <div class="table-container">
+                <table id="workTable">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Date</th>
+                            <th>Details of Work</th>
+                            <th>Price ($)</th>
+                            <th>Total Till Now ($)</th>
+                            <th>Job Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Rows will be rendered by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Important Note Section -->
+        <section class="note-section">
+            <h3>📝 Important Note</h3>
+            <textarea id="importantNote" placeholder="Write your important notes here..."></textarea>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p class="footer-text">Azmat Ali</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
